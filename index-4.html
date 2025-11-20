@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Adverion Labs — Performance Marketing Agency</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #e5e7eb;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #38bdf8, #1d4ed8);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .nav-link {
+      opacity: 0.85;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      opacity: 1;
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 6px;
+      background: #020617;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid #1e293b;
+    }
+
+    .lang-btn {
+      border: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: transparent;
+      color: #cbd5f5;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn.active {
+      background: #38bdf8;
+      color: #020617;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 16px 40px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 32px;
+      align-items: center;
+      padding: 32px 0 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.2);
+      border: 1px solid #0f766e;
+      color: #a5f3fc;
+      margin-bottom: 12px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 34px);
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: #9ca3af;
+      margin-bottom: 18px;
+      max-width: 480px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, #38bdf8, #6366f1);
+      border: none;
+      color: #020617;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      padding: 9px 16px;
+      font-size: 13px;
+      color: #e5e7eb;
+      cursor: pointer;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .hero-card {
+      border-radius: 18px;
+      border: 1px solid #1f2937;
+      padding: 18px 18px 16px;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.96));
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      margin-bottom: 10px;
+      color: #cbd5f5;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: #9ca3af;
+    }
+
+    .metric-value {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .metric-pill {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.7);
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #1e293b;
+    }
+
+    .sections {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.8fr);
+      gap: 26px;
+      margin-top: 26px;
+    }
+
+    .card {
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      background: rgba(15, 23, 42, 0.98);
+      padding: 16px 16px 14px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      list-style: none;
+      font-size: 13px;
+      color: #d1d5db;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .bullet {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #38bdf8;
+      margin-right: 7px;
+    }
+
+    .pricing {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #cbd5f5;
+    }
+
+    .contact {
+      margin-top: 20px;
+      font-size: 13px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: #9ca3af;
+      margin-top: 6px;
+    }
+
+    .contact-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      background: #020617;
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 8px auto 0;
+      padding: 12px 16px 20px;
+      font-size: 11px;
+      color: #6b7280;
+      border-top: 1px solid #111827;
+    }
+
+    .lang-block {
+      display: none;
+    }
+
+    .lang-block.active {
+      display: block;
+    }
+
+    @media (max-width: 800px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      nav {
+        display: none;
+      }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sections {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-card {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-mark"></div>
+      <span>Adverion Labs</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <nav>
+        <span class="nav-link" data-scroll="services">Services</span>
+        <span class="nav-link" data-scroll="process">Process</span>
+        <span class="nav-link" data-scroll="contact">Contact</span>
+      </nav>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="cs">CZ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Russian ===== -->
+    <section class="lang-block active" id="lang-ru">
+      <section class="hero">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span>Управляемым трафиком к измеримому результату</span>
+          </div>
+          <h1>Adverion Labs — performance‑маркетинг и арбитраж трафика под ключ</h1>
+          <p class="hero-subtitle">
+            Настраиваем и масштабируем рекламные кампании под ваши офферы: приложения, финансы, e-commerce.
+            Работаем по KPI: установки, лиды, продажи.
+          </p>
+          <div class="hero-cta">
+            <button class="btn-primary" data-scroll="contact">Оставить заявку</button>
+            <button class="btn-outline" data-scroll="services">Посмотреть услуги</button>
+          </div>
+          <p class="hero-note">
+            Без предоплаты за «обещания» — опираемся на данные, тесты и прибыльные связки.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-title">Кратко о работе</div>
+          <div class="metric-row">
+            <span>Модели</span>
+            <span class="metric-value">CPI / CPA / CPL / Revenue Share</span>
+          </div>
+          <div class="metric-row">
+            <span>Источники</span>
+            <span class="metric-value">Meta, TikTok, Google, UAC, Push</span>
+          </div>
+          <div class="metric-row">
+            <span>Гео</span>
+            <span class="metric-value">EU, CEE, Tier-1 / Tier-2</span>
+          </div>
+          <div class="metric-pill">
+            <span>Начинаем с небольшого теста, масштабируем только прибыльные кампании.</span>
+            <span style="font-weight:600; font-size:11px;">A/B тесты • Аналитика • ROI</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sections">
+        <div id="services">
+          <div class="card">
+            <h2 class="card-title">Что мы делаем</h2>
+            <p class="card-subtitle">
+              Полный цикл работы с платным трафиком: от связки оффера и креативов до масштабирования и отчётности.
+            </p>
+            <ul>
+              <li><span class="bullet"></span>Запуск и ведение рекламных кампаний в Meta, TikTok, Google, push-сетях.</li>
+              <li><span class="bullet"></span>Подбор и тестирование креативов под оффер и гео.</li>
+              <li><span class="bullet"></span>Оптимизация по воронке: CTR, CR, CPA, LTV, ROI.</li>
+              <li><span class="bullet"></span>Подключение трекеров, постбеков, событий внутри приложения.</li>
+              <li><span class="bullet"></span>Масштабирование только прибыльных связок, контроль выгорания креативов.</li>
+            </ul>
+            <p class="pricing">
+              Модель работы: фикс + % от маркетингового бюджета или чисто performance (по согласованию).
+            </p>
+          </div>
+        </div>
+
+        <div id="process">
+          <div class="card">
+            <h2 class="card-title">Как это работает</h2>
+            <p class="card-subtitle">Прозрачный процесс в 4 шага.</p>
+            <ul>
+              <li><span class="bullet"></span>1. Краткий созвон / бриф: цели, гео, KPI, бюджет, офферы.</li>
+              <li><span class="bullet"></span>2. Подготовка: связки, креативы, трекинг, согласование модели оплаты.</li>
+              <li><span class="bullet"></span>3. Тестовый запуск: небольшие бюджеты, быстрые выводы по данным.</li>
+              <li><span class="bullet"></span>4. Масштабирование: увеличение объёмов, регулярные отчёты и оптимизация.</li>
+            </ul>
+          </div>
+
+          <div class="card" id="contact">
+            <h2 class="card-title">Связаться с Adverion Labs</h2>
+            <p class="card-subtitle">
+              Напишите пару строк о вашем проекте — вышлем простое предложение без лишней воды.
+            </p>
+            <div class="contact">
+              <div>Удобные способы связи:</div>
+              <div class="contact-row">
+                <span class="contact-pill">Email: snusvvl@gmail.com</span>
+                <span class="contact-pill">Telegram: @AdverionLabs</span>
+                <span class="contact-pill">WhatsApp / телефон: 720606105</span>
+              </div>
+              <p style="margin-top:10px; font-size:12px; color:#9ca3af;">
+                Можно просто отправить: ниша, гео, модель (CPI/CPA) и примерные KPI — этого достаточно для старта.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== Czech ===== -->
+    <section class="lang-block" id="lang-cs">
+      <section class="hero">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span>Výkonnostní reklama zaměřená na výsledky</span>
+          </div>
+          <h1>Adverion Labs — performance marketing a správa placeného trafficu</h1>
+          <p class="hero-subtitle">
+            Navrhujeme, spouštíme a optimalizujeme kampaně pro vaše aplikace, finanční produkty a e‑shop.
+            Pracujeme s jasně definovanými KPI.
+          </p>
+          <div class="hero-cta">
+            <button class="btn-primary" data-scroll="contact">Odeslat poptávku</button>
+            <button class="btn-outline" data-scroll="services">Naše služby</button>
+          </div>
+          <p class="hero-note">
+            Žádné prázdné sliby – rozhodujeme podle dat, testů a ziskových kampaní.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-title">Stručně o spolupráci</div>
+          <div class="metric-row">
+            <span>Modely</span>
+            <span class="metric-value">CPI / CPA / CPL / RevShare</span>
+          </div>
+          <div class="metric-row">
+            <span>Kanály</span>
+            <span class="metric-value">Meta, TikTok, Google, UAC, Push</span>
+          </div>
+          <div class="metric-row">
+            <span>Regiony</span>
+            <span class="metric-value">EU, CEE, Tier-1 / Tier-2</span>
+          </div>
+          <div class="metric-pill">
+            <span>Začínáme malým testem a škálujeme pouze to, co vydělává.</span>
+            <span style="font-weight:600; font-size:11px;">A/B testy • Analytika • ROI</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sections">
+        <div id="services-cs">
+          <div class="card">
+            <h2 class="card-title">Služby Adverion Labs</h2>
+            <p class="card-subtitle">
+              Zajistíme celý cyklus placené akvizice: od strategií a kreativy po vyhodnocení a reporty.
+            </p>
+            <ul>
+              <li><span class="bullet"></span>Nastavení a správa kampaní v Meta, TikTok, Google a push sítích.</li>
+              <li><span class="bullet"></span>Výběr a testování kreativ podle nabídky a cílových trhů.</li>
+              <li><span class="bullet"></span>Optimalizace funnelu: CTR, konverze, CPA, LTV, ROI.</li>
+              <li><span class="bullet"></span>Implementace trackingu, postbacků a eventů v aplikaci.</li>
+              <li><span class="bullet"></span>Škálování ziskových kampaní a kontrola únava kreativ.</li>
+            </ul>
+            <p class="pricing">
+              Spolupráce: fixní fee + % z rozpočtu, nebo čistý performance model (dle dohody).
+            </p>
+          </div>
+        </div>
+
+        <div id="process-cs">
+          <div class="card">
+            <h2 class="card-title">Jak probíhá spolupráce</h2>
+            <p class="card-subtitle">Jednoduchý 4-krokový proces.</p>
+            <ul>
+              <li><span class="bullet"></span>1. Krátký call / briefing: cíle, rozpočet, KPI, geo, nabídky.</li>
+              <li><span class="bullet"></span>2. Příprava: návrh kampaní, kreativy, tracking, model odměny.</li>
+              <li><span class="bullet"></span>3. Test: menší rozpočty, rychlá analýza dat a návrh změn.</li>
+              <li><span class="bullet"></span>4. Škálování: navyšování rozpočtů a průběžná optimalizace.</li>
+            </ul>
+          </div>
+
+          <div class="card" id="contact-cs">
+            <h2 class="card-title">Kontakt na Adverion Labs</h2>
+            <p class="card-subtitle">
+              Napište nám krátké info o vašem projektu a obdržíte jasnou nabídku bez zbytečného bullshitu.
+            </p>
+            <div class="contact">
+              <div>Kontaktní možnosti:</div>
+              <div class="contact-row">
+                <span class="contact-pill">Email: snusvvl@gmail.com</span>
+                <span class="contact-pill">Telegram: @AdverionLabs</span>
+                <span class="contact-pill">WhatsApp / telefon: 720606105</span>
+              </div>
+              <p style="margin-top:10px; font-size:12px; color:#9ca3af;">
+                Stačí poslat: obor, cílové země, preferovaný model (CPI/CPA) a typické KPI.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== English ===== -->
+    <section class="lang-block" id="lang-en">
+      <section class="hero">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span>Data-driven performance marketing</span>
+          </div>
+          <h1>Adverion Labs — performance marketing & user acquisition</h1>
+          <p class="hero-subtitle">
+            We plan, launch and scale campaigns for apps, fintech and e‑commerce.
+            Clear KPIs, transparent process, and focus on profitability.
+          </p>
+          <div class="hero-cta">
+            <button class="btn-primary" data-scroll="contact">Request a proposal</button>
+            <button class="btn-outline" data-scroll="services">View services</button>
+          </div>
+          <p class="hero-note">
+            No fluffy promises – only experiments, numbers and profitable campaigns.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-title">Quick overview</div>
+          <div class="metric-row">
+            <span>Models</span>
+            <span class="metric-value">CPI / CPA / CPL / Revenue Share</span>
+          </div>
+          <div class="metric-row">
+            <span>Channels</span>
+            <span class="metric-value">Meta, TikTok, Google, UAC, Push</span>
+          </div>
+          <div class="metric-row">
+            <span>Regions</span>
+            <span class="metric-value">EU, CEE, Tier-1 / Tier-2</span>
+          </div>
+          <div class="metric-pill">
+            <span>We start with a small test and only scale what performs.</span>
+            <span style="font-weight:600; font-size:11px;">A/B testing • Analytics • ROI</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sections">
+        <div id="services-en">
+          <div class="card">
+            <h2 class="card-title">Services by Adverion Labs</h2>
+            <p class="card-subtitle">
+              End-to-end paid acquisition: from offer and creative strategy to reporting and scaling.
+            </p>
+            <ul>
+              <li><span class="bullet"></span>Campaign setup and management in Meta, TikTok, Google and push networks.</li>
+              <li><span class="bullet"></span>Creative research, testing and adaptation to offer and geo.</li>
+              <li><span class="bullet"></span>Funnel optimization: CTR, CR, CPA, LTV, ROI.</li>
+              <li><span class="bullet"></span>Tracking implementation: MMP, postbacks, in-app events.</li>
+              <li><span class="bullet"></span>Scaling profitable campaigns and managing creative fatigue.</li>
+            </ul>
+            <p class="pricing">
+              Engagement: retainer + % of ad spend or pure performance model (to be discussed).
+            </p>
+          </div>
+        </div>
+
+        <div id="process-en">
+          <div class="card">
+            <h2 class="card-title">Process</h2>
+            <p class="card-subtitle">A simple 4-step collaboration flow.</p>
+            <ul>
+              <li><span class="bullet"></span>1. Short intro call: goals, budget, KPIs, geos, offers.</li>
+              <li><span class="bullet"></span>2. Plan & setup: campaigns, creatives, tracking, payout model.</li>
+              <li><span class="bullet"></span>3. Test phase: limited budgets, fast learning and iteration.</li>
+              <li><span class="bullet"></span>4. Scale: increase volumes, optimize and report regularly.</li>
+            </ul>
+          </div>
+
+          <div class="card" id="contact-en">
+            <h2 class="card-title">Get in touch with Adverion Labs</h2>
+            <p class="card-subtitle">
+              Send a short description of your product and we’ll come back with a clear, simple proposal.
+            </p>
+            <div class="contact">
+              <div>Contact options:</div>
+              <div class="contact-row">
+                <span class="contact-pill">Email: snusvvl@gmail.com</span>
+                <span class="contact-pill">Telegram: @AdverionLabs</span>
+                <span class="contact-pill">WhatsApp / phone: 720606105</span>
+              </div>
+              <p style="margin-top:10px; font-size:12px; color:#9ca3af;">
+                Just share your niche, geos, preferred model (CPI/CPA) and rough KPIs — that’s enough to start.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Adverion Labs. Performance marketing & user acquisition.
+  </footer>
+
+  <script>
+    // Языки
+    const langButtons = document.querySelectorAll(".lang-btn");
+    const langBlocks = {
+      ru: document.getElementById("lang-ru"),
+      cs: document.getElementById("lang-cs"),
+      en: document.getElementById("lang-en"),
+    };
+
+    langButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+
+        langButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        Object.keys(langBlocks).forEach(key => {
+          langBlocks[key].classList.toggle("active", key === lang);
+        });
+      });
+    });
+
+    // Плавный скролл
+    document.querySelectorAll("[data-scroll]").forEach(el => {
+      el.addEventListener("click", () => {
+        const target = el.dataset.scroll;
+        const currentLangBtn = document.querySelector(".lang-btn.active");
+        const lang = currentLangBtn ? currentLangBtn.dataset.lang : "ru";
+
+        let id;
+        if (lang === "ru") {
+          id = target;
+        } else if (lang === "cs") {
+          id = target + "-cs";
+        } else {
+          id = target + "-en";
+        }
+
+        const node = document.getElementById(id);
+        if (node) {
+          window.scrollTo({
+            top: node.getBoundingClientRect().top + window.scrollY - 70,
+            behavior: "smooth",
+          });
+        }
+      });
+    });
+
+    // Год в футере
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
